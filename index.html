@@ -320,9 +320,6 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;margin-top:18px;font
     gD.appendChild(el("line",{x1:x0,y1:y0+21,x2:x0,y2:y0+31,stroke:"#f0b429","stroke-width":"1.2"}));
     var lab2=el("text",{x:midX,y:y0+20,fill:"#ffd08a","font-size":"11","text-anchor":"middle"});
     lab2.textContent=ar(res.run,2)+" م";gL.appendChild(lab2);
-    /* riser count near the top slab */
-    var lab3=el("text",{x:xs+6,y:y0-Hpx-20,fill:"#8ff0b8","font-size":"11","text-anchor":"start"});
-    lab3.textContent=ar(res.N,0)+" قائمة";gL.appendChild(lab3);
     /* slope angle arc with its own number */
     var ar2=res.ang*Math.PI/180;
     var ax=x0-40, ay=y0, rArc=40;
@@ -330,10 +327,13 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;margin-top:18px;font
     gD.appendChild(arc);
     var lab4=el("text",{x:ax-rArc*Math.cos(ar2/2)-6,y:y0-rArc*Math.sin(ar2/2)+4,fill:"#8ff0b8","font-size":"10","text-anchor":"end",direction:"ltr"});
     lab4.textContent=ar(res.ang,1)+"°";gL.appendChild(lab4);
-    /* clearance annotation above the top slab with a leader */
-    gD.appendChild(el("line",{x1:midX,y1:y0-Hpx-11,x2:midX,y2:y0-Hpx-27,stroke:"#f0b429","stroke-width":"1","stroke-dasharray":"3 3"}));
-    var lab5=el("text",{x:midX,y:y0-Hpx-33,fill:"#ffd08a","font-size":"10.5","text-anchor":"middle"});
-    lab5.textContent="خلوص صافي "+ar(res.netClear,2)+" م";gL.appendChild(lab5);
+    /* clearance dimension: vertical line with two arrows from the step to the slab above */
+    var frac=(x0-midX)/(x0-xs), profY=(y0-Hpx)+frac*Hpx;
+    gD.appendChild(el("line",{x1:midX,y1:y0-Hpx+2,x2:midX,y2:profY-2,stroke:"#f0b429","stroke-width":"1.2"}));
+    gD.appendChild(el("path",{d:"M "+midX+" "+(y0-Hpx)+" l -3.6 6 l 7.2 0 Z",fill:"#f0b429"}));
+    gD.appendChild(el("path",{d:"M "+midX+" "+profY+" l -3.6 -6 l 7.2 0 Z",fill:"#f0b429"}));
+    var lab5=el("text",{x:midX+8,y:(y0-Hpx+profY)/2+4,fill:"#ffd08a","font-size":"10.5","text-anchor":"end"});
+    lab5.textContent="خلوص "+ar(res.netClear,2)+" م";gL.appendChild(lab5);
   }
   function paint(){
     var s=read(),r=compute(s);
