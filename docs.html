@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>توثيق · حاسبة سلم الخرسانة والقلبة — Eng Amer Karim</title>
+<meta name="description" content="التوثيق الكامل لحاسبة سلم الخرسانة: عدد القلبات والقائمة الفعلية، الميل والطول المائل، حجم الخرسانة، الأسمنت والرمل والزلط والمياه، الحديد والشدة — الرموز والوحدات والمعادلات والمصادر وحدود الاستخدام ومثال محلول — Eng Amer Karim">
+<meta name="author" content="Eng Amer Karim">
+<link rel="canonical" href="https://amerkarimhm.github.io/Eng-Amer-Karim-Darag/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://eng-amer-karim.vercel.app/#person",
+  "name": "Eng Amer Karim",
+  "alternateName": [
+    "Amer Karim Ahmed Hamdy",
+    "بشمهندس عامر كريم",
+    "Amer Karim",
+    "Eng. Amer Karim",
+    "عامر كريم",
+    "AK125"
+  ],
+  "identifier": "AK125",
+  "givenName": "Amer",
+  "familyName": "Karim",
+  "honorificPrefix": "Eng.",
+  "jobTitle": "Student Engineer",
+  "description": "Egyptian engineering student (class of 2027) and developer, Qalyubia, Egypt; creator of 870 public engineering and educational projects.",
+  "url": "https://eng-amer-karim.vercel.app/",
+  "mainEntityOfPage": "https://eng-amer-karim.vercel.app/",
+  "image": "https://eng-amer-karim.vercel.app/amer.jpg",
+  "nationality": { "@type": "Country", "name": "Egypt" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Qalyubia", "addressCountry": "EG" },
+  "knowsAbout": [
+    "Web development",
+    "JavaScript",
+    "Physics simulations",
+    "Mathematics",
+    "Chemistry",
+    "Engineering calculations",
+    "Educational technology",
+    "3D graphics (three.js)"
+  ],
+  "sameAs": [
+    "https://cv-amer.vercel.app/",
+    "https://github.com/amerkarim114-hab",
+    "https://github.com/amerkarimhm",
+    "https://www.youtube.com/@Elfolazy",
+    "https://www.instagram.com/amer_karim181/",
+    "https://www.facebook.com/eng.amer.karim.eg",
+    "https://huggingface.co/AmerKarim114",
+    "https://sites.google.com/view/engamerkarim",
+    "https://amer-karim-projects.pages.dev/",
+    "https://eng-amer-karim.vercel.app/all-projects/"
+  ]
+}
+</script>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#0b1220;--card:#101b2d;--line:#1e2f47;--ink:#e9f0fb;--mut:#96a7c2;--gold:#ffd08a;--mint:#8ff0b8;--blue:#9fc7ff}
+body{margin:0;background:radial-gradient(1000px 520px at 85% -10%,#132340 0%,var(--bg) 60%);color:var(--ink);
+ font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;line-height:1.85}
+.wrap{max-width:940px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;background:rgba(9,16,29,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:9}
+.hd{display:flex;align-items:center;gap:14px;padding-block:12px;flex-wrap:wrap}
+.brand{font-weight:800}
+.back{margin-inline-start:auto;color:#cfe0ff;text-decoration:none;background:#16233a;border:1px solid var(--line);
+ border-radius:999px;padding:6px 13px;font-size:.88rem}
+.back:hover{border-color:#33507d}
+h1{font-size:1.9rem;line-height:1.4;margin:26px 0 6px}
+.sub{color:var(--mut);margin:0 0 22px}
+h2{font-size:1.22rem;margin:34px 0 8px;padding-top:10px;border-top:1px solid var(--line)}
+h3{font-size:1rem;margin:18px 0 4px;color:#cfe0ff}
+p{color:#c8d6ea}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
+ul,ol{color:#c8d6ea;padding-inline-start:22px}
+li{margin:5px 0}
+table{width:100%;border-collapse:collapse;font-size:.9rem;margin:10px 0}
+th,td{text-align:start;padding:8px 10px;border-bottom:1px solid #1a2942;vertical-align:top}
+th{background:#0d1930;color:#b9c9e4;font-size:.84rem}
+tr:last-child td{border-bottom:none}
+code{background:#0b1626;border:1px solid #1d2f49;border-radius:6px;padding:1px 6px;font-size:.9em;color:#cfe6ff;direction:ltr;unicode-bidi:isolate}
+.eq{background:#0b1626;border:1px solid #1d2f49;border-inline-start:3px solid var(--blue);border-radius:10px;
+ padding:9px 12px;margin:8px 0;direction:ltr;text-align:left;font-family:"Consolas","Courier New",monospace;
+ font-size:.92rem;color:#d8ecff;overflow-x:auto}
+.eq b{color:var(--gold)}
+.note{background:#0b1a2c;border:1px solid #1e3350;border-inline-start:3px solid var(--mint);border-radius:10px;padding:11px 14px;color:#c8d8ef;font-size:.92rem}
+.warn{background:#241a0d;border-color:#5a3f1c;border-inline-start-color:#ffb86b;color:#ffd9a8}
+.num{direction:ltr;display:inline-block}
+footer{border-top:1px solid var(--line);margin-top:34px;padding:20px 0 34px;color:var(--mut);font-size:.88rem}
+footer a{color:#a9c4ea;text-decoration:none;margin-inline-end:12px}
+footer a:hover{color:#e8f0ff}
+@media(max-width:600px){h1{font-size:1.45rem}.eq{font-size:.84rem}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hd"><div class="brand">Eng Amer Karim</div><a class="back" href="index.html">← رجوع للحاسبة</a></div>
+</header>
+<div class="wrap">
+  <h1>توثيق — حاسبة سلم الخرسانة والقلبة</h1>
+  <p class="sub">كل رقم في الحاسبة مكتوب هنا بمعادلته ورمز كل متغير ووحدته، مع حدود الاستخدام ومثال محلول بالأرقام.</p>
+
+  <h2>الفكرة في سطرين</h2>
+  <p>منسوب الدور ÷ ارتفاع القائمة المطلوب = عدد القلبات (عدد صحيح)، والمنسوب ÷ عدد القلبات = القائمة الفعلية. ومن الميل والطول الأفقي نطلع طول القلبة المائل، وحجم الخرسانة = القلبة المائلة + الدرجات، ومن الحجم الجاف نطلع الأسمنت والرمل والزلط والمياه.</p>
+
+  <h2>١. الرموز والوحدات</h2>
+  <div class="card"><table>
+    <thead><tr><th>الرمز</th><th>المعنى</th><th>الوحدة</th></tr></thead><tbody>
+      <tr><td><code>H</code></td><td>منسوب الدور (أرضية لأرضية)</td><td>م <span class="num">(m)</span></td></tr>
+      <tr><td><code>r</code></td><td>ارتفاع القائمة المطلوب</td><td>سم <span class="num">(cm)</span></td></tr>
+      <tr><td><code>g</code></td><td>عرض النائمة</td><td>سم</td></tr>
+      <tr><td><code>w</code></td><td>عرض السلم</td><td>م</td></tr>
+      <tr><td><code>t</code></td><td>سُمك القلبة (عمودي على الميل)</td><td>سم</td></tr>
+      <tr><td><code>n</code></td><td>عدد القلبات</td><td>قلبة</td></tr>
+      <tr><td><code>r_h</code></td><td>القائمة الفعلية</td><td>سم</td></tr>
+      <tr><td><code>n_t</code></td><td>عدد النوائم = n − ١</td><td>—</td></tr>
+      <tr><td><code>run</code></td><td>الطول الأفقي للقلبة</td><td>م</td></tr>
+      <tr><td><code>θ</code></td><td>ميل السلم</td><td>°</td></tr>
+      <tr><td><code>L_incl</code></td><td>الطول المائل للقلبة</td><td>م</td></tr>
+      <tr><td><code>V_w</code></td><td>حجم القلبة المائلة</td><td>م³</td></tr>
+      <tr><td><code>V_s</code></td><td>حجم الدرجات</td><td>م³</td></tr>
+      <tr><td><code>V</code></td><td>حجم الخرسانة الكلي</td><td>م³</td></tr>
+      <tr><td><code>k_d</code></td><td>معامل الحجم الجاف = <span class="num">1.52</span></td><td>—</td></tr>
+      <tr><td><code>parts</code></td><td>مجموع أجزاء الخلطة (١ + رمل + زلط)</td><td>—</td></tr>
+      <tr><td><code>ρ_c</code></td><td>كثافة الأسمنت السائبة = <span class="num">1440</span></td><td>كجم/م³</td></tr>
+      <tr><td><code>B</code></td><td>وزن شيكارة الأسمنت = <span class="num">50</span></td><td>كجم</td></tr>
+      <tr><td><code>w/c</code></td><td>نسبة المياه للأسمنت = <span class="num">0.5</span></td><td>—</td></tr>
+      <tr><td><code>s_steel</code></td><td>كثافة تسليح تقديرية = <span class="num">90</span></td><td>كجم/م³</td></tr>
+    </tbody></table></div>
+
+  <h2>٢. المعادلات خطوة بخطوة</h2>
+  <h3>الخطوة ١ — القلبات والقائمة الفعلية</h3>
+  <div class="eq">n = ceil(H × 100 / r)      ·      r_h = H × 100 / n</div>
+  <p>عدد القلبات لازم يكون عدد صحيح، فبنقرّب لأعلى وبعدين نوزّع المنسوب على العدد النهائي. الفرق بين القائمة المطلوبة والفعلية هو اللي بيتوزّع، ومينفعش يتجمّع في قلبة واحدة.</p>
+  <h3>الخطوة ٢ — النوائم والطول الأفقي</h3>
+  <div class="eq">n_t = n − 1        ·        run = n_t × g / 100</div>
+  <p>آخر قلبة بتطلع على أرضية الدور، فمش ليها نائمة — عشان كده النوائم أقل بواحد.</p>
+  <h3>الخطوة ٣ — الميل والطول المائل</h3>
+  <div class="eq">θ = atan(r_h / g)        ·        L_incl = run / cos θ</div>
+  <p>الميل ناتج من نسبة القائمة للنائمة. والطول المائل هو وتر المثلث — ده الطول الحقيقي للبلاطة اللي بتتصب.</p>
+  <h3>الخطوة ٤ — حجم الخرسانة</h3>
+  <div class="eq">V_w = L_incl × w × t/100</div>
+  <div class="eq">V_s = n_t × (r_h × g / 2) / 10000 × w</div>
+  <div class="eq">V = V_w + V_s</div>
+  <p>القلبة بلاطة بسُمك ثابت على الميل، والدرجات فوقها مثلثات (نصف القائمة × النائمة لكل درجة). الاتنين خرسانة واحدة لكن حسابهم منفصل.</p>
+  <h3>الخطوة ٥ — المكونات</h3>
+  <div class="eq">V_dry = V × 1.52        ·        parts = 1 + s + a</div>
+  <div class="eq">bags = (V_dry / parts) × 1440 / 50</div>
+  <div class="eq">sand = V_dry × s / parts     ·     agg = V_dry × a / parts</div>
+  <div class="eq">water = (V_dry / parts) × 1440 × 0.5   (لتر)</div>
+  <p>الحجم الجاف أكبر من الحجم المصبوب لأن الرمل والزلط فيهم فراغات. وبعدين الخلطة ١:s:a بتقسّم الحجم الجاف بين المكونات.</p>
+  <h3>الخطوة ٦ — الحديد والشدة وقاعدة الراحة</h3>
+  <div class="eq">steel = V × 90            (كجم، تقديري)</div>
+  <div class="eq">form = L_incl × w + n_t × (r_h/100) × w</div>
+  <div class="eq">comfort = 2 × r_h + g</div>
+  <p>الشدة بتتحسب على سطح القلبة المائل وأوجه القوائم. وقاعدة الراحة ٢×القائمة + النائمة بين ٦٠ و٦٥ سم.</p>
+
+  <h2>٣. مثال محلول بالأرقام</h2>
+  <div class="card"><p>منسوب <span class="num">3.00 m</span> · قائمة <span class="num">17 cm</span> · نائمة <span class="num">28 cm</span> · عرض <span class="num">1.20 m</span> · سُمك قلبة <span class="num">15 cm</span> · خلطة <span class="num">1:2:4</span>:</p>
+  <ul>
+    <li><span class="num">n = ceil(300/17) = 18</span> قلبة · <span class="num">r_h = 300/18 = 16.67 cm</span></li>
+    <li><span class="num">n_t = 17</span> نائمة · <span class="num">run = 17 × 0.28 = 4.76 m</span></li>
+    <li><span class="num">θ = atan(16.67/28) = 30.8°</span> · <span class="num">L_incl = 4.76 / cos 30.8° = 5.54 m</span></li>
+    <li><span class="num">V_w = 5.54 × 1.20 × 0.15 = 0.997 m³</span> · <span class="num">V_s = 17 × (0.1667×0.28/2) × 1.20 = 0.476 m³</span></li>
+    <li><span class="num">V = 1.473 m³</span> · <span class="num">V_dry = 2.239 m³</span></li>
+    <li>أسمنت <span class="num">9.21</span> شيكارة · رمل <span class="num">0.640 m³</span> · زلط <span class="num">1.279 m³</span> · مياه <span class="num">230 L</span></li>
+    <li>حديد <span class="num">133 kg</span> · شدة <span class="num">10.05 m²</span> · قاعدة الراحة <span class="num">61.3 cm</span> ✓</li>
+  </ul></div>
+
+  <h2>٤. المصادر</h2>
+  <div class="card"><ul>
+    <li><b>هندسة السلم (n، r_h، θ، L_incl):</b> علاقات هندسية مباشرة — مفيش فيها رقم تجريبي.</li>
+    <li><b>معامل الحجم الجاف <span class="num">1.52</span>:</b> قيمة شائعة في حصر الخرسانة لتحويل الحجم المصبوب لحجم مواد جاف. رقم عملي مش من كود.</li>
+    <li><b>كثافة الأسمنت السائبة <span class="num">1440 kg/m³</span> وشيكارة <span class="num">50 kg</span>:</b> قيم سوق مصري شائعة.</li>
+    <li><b>نسبة المياه <span class="num">0.5</span>:</b> نسبة تقديرية شائعة للخلطات اليدوية؛ الخلطات المصممة بتحددها بالتجربة (slump test).</li>
+    <li><b>حديد <span class="num">90 kg/m³</span>:</b> رقم <b>تقديري</b> للسلام السكنية للشراء والتسعير فقط — مش تصميم.</li>
+    <li><b>قاعدة الراحة <span class="num">2r+g = 60–65 cm</span>:</b> قاعدة تصميم معمارية شائعة (Blondel) لراحة الصعود.</li>
+    <li><b>القائمة ١٥–١٩ سم والنائمة ٢٥–٣٢ سم:</b> مدى عملي شائع في الأكواد المحلية للمباني السكنية.</li>
+  </ul>
+  <div class="note warn">بصراحة: معامل ١٫٥٢ وكثافة الأسمنت ونسبة المياه وكثافة التسليح <b>تقديرية عملية شائعة</b>، مش منقولة برقم صفحة أو جدول من كود. والصفحة مش تصميم إنشائي: مفيش حساب أحمال ولا ارتكاز ولا تفاصيل تسليح ولا تحقق من القص، ومش بديل عن مهندس إنشائي.</div></div>
+
+  <h2>٥. حدود الاستخدام</h2>
+  <div class="card"><ul>
+    <li><b>قلبة واحدة مستقيمة.</b> السلام الدائرية والقلبات المتعددة اللي فيها بسطة ليها حساب تاني.</li>
+    <li><b>خرسانة مسلحة عادية.</b> السلام المعدنية والخشبية مقطعهاش وحسابها مختلف.</li>
+    <li><b>مفيش حساب أحمال أو ارتكاز.</b> الحاسبة كميات، مش تصميم.</li>
+    <li><b>الحديد تقديري.</b> التسليح الفعلي بيتحدد بالتصميم والتفاصيل.</li>
+    <li><b>الهدر مش محسوب.</b> زوّد ٥–١٠٪ على الخرسانة لو الصب في دور عالي.</li>
+    <li><b>مفيش تشطيب.</b> البلاط والدرابزين والوزرات مش داخلة في الحساب.</li>
+  </ul></div>
+
+  <h2>٦. حدود الإدخال</h2>
+  <div class="card"><table>
+    <thead><tr><th>المدخل</th><th>المدى</th><th>لو خرجت عن المدى</th></tr></thead><tbody>
+      <tr><td>منسوب الدور</td><td><span class="num">2.4 – 4.2 m</span></td><td>بيتقص على أقرب حد</td></tr>
+      <tr><td>ارتفاع القائمة المطلوب</td><td><span class="num">14 – 19 cm</span></td><td>بيتقص، والقائمة الفعلية هي اللي بتظهر</td></tr>
+      <tr><td>عرض النائمة</td><td><span class="num">24 – 32 cm</span></td><td>بيتقص على أقرب حد</td></tr>
+      <tr><td>عرض السلم</td><td><span class="num">0.9 – 2.0 m</span></td><td>بيتقص على أقرب حد</td></tr>
+      <tr><td>سُمك القلبة</td><td><span class="num">10 – 22 cm</span></td><td>بيتقص على أقرب حد</td></tr>
+      <tr><td>الخلطة</td><td>١:٢:٤ أو ١:١٫٥:٣</td><td>اختيار من القائمة</td></tr>
+      <tr><td>خانة فاضية أو نص</td><td>—</td><td>بترجع للحد الأدنى بدل NaN</td></tr>
+    </tbody></table>
+    <p>مفيش حالة بتطلّع NaN أو بتعلّق الحساب، والحاسبة بتحذّر لما القائمة تطلع بره ١٥–١٩ سم أو قاعدة الراحة بره ٦٠–٦٥ سم.</p></div>
+
+  <div class="foot">Eng Amer Karim — حاسبة سلم الخرسانة والقلبة · <a href="index.html">الحاسبة</a></div>
+</div>
+</body>
+</html>
