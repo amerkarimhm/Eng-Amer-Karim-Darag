@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>درج · حاسبة سلم الخرسانة والقلبة — Eng Amer Karim</title>
+<meta name="description" content="حاسبة سلم خرساني: عدد القلبات والدرجات، القائمة والنائمة الفعلية، ميل السلم، طول القلبة المائل، حجم الخرسانة، الأسمنت والرمل والزلط والمياه، حديد التسليح التقريبي، ومساحة الشدة. Eng Amer Karim">
+<meta name="author" content="Eng Amer Karim">
+<meta property="og:title" content="درج · حاسبة سلم الخرسانة والقلبة — Eng Amer Karim">
+<meta property="og:description" content="من منسوب الدور لعدد الدرجات والخرسانة.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://amerkarimhm.github.io/Eng-Amer-Karim-Darag/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://eng-amer-karim.vercel.app/#person",
+  "name": "Eng Amer Karim",
+  "alternateName": [
+    "Amer Karim Ahmed Hamdy",
+    "بشمهندس عامر كريم",
+    "Amer Karim",
+    "Eng. Amer Karim",
+    "عامر كريم",
+    "AK125"
+  ],
+  "identifier": "AK125",
+  "givenName": "Amer",
+  "familyName": "Karim",
+  "honorificPrefix": "Eng.",
+  "jobTitle": "Student Engineer",
+  "description": "Egyptian engineering student (class of 2027) and developer, Qalyubia, Egypt; creator of 870 public engineering and educational projects.",
+  "url": "https://eng-amer-karim.vercel.app/",
+  "mainEntityOfPage": "https://eng-amer-karim.vercel.app/",
+  "image": "https://eng-amer-karim.vercel.app/amer.jpg",
+  "nationality": { "@type": "Country", "name": "Egypt" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Qalyubia", "addressCountry": "EG" },
+  "knowsAbout": [
+    "Web development",
+    "JavaScript",
+    "Physics simulations",
+    "Mathematics",
+    "Chemistry",
+    "Engineering calculations",
+    "Educational technology",
+    "3D graphics (three.js)"
+  ],
+  "sameAs": [
+    "https://cv-amer.vercel.app/",
+    "https://github.com/amerkarim114-hab",
+    "https://github.com/amerkarimhm",
+    "https://www.youtube.com/@Elfolazy",
+    "https://www.instagram.com/amer_karim181/",
+    "https://www.facebook.com/eng.amer.karim.eg",
+    "https://huggingface.co/AmerKarim114",
+    "https://sites.google.com/view/engamerkarim",
+    "https://amer-karim-projects.pages.dev/",
+    "https://eng-amer-karim.vercel.app/all-projects/"
+  ]
+}
+</script>
+<style>
+:root{
+  --bg:#0c1014;--bg2:#121a21;--card:#16202a;--card2:#1b2833;--line:#273540;
+  --txt:#e9f0f4;--mut:#8fa3b0;--grn:#57c98b;--grn2:#8ff0b8;--amb:#f0b429;--red:#ef5b5b;--blu:#6aa9ff;
+  --r:16px;--sh:0 12px 30px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1100px 560px at 72% -10%,#182530 0%,var(--bg) 55%) fixed;color:var(--txt);
+  font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,system-ui,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+h1,h2,h3{line-height:1.35;margin:0 0 .5em}
+a{color:var(--grn2);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:40;backdrop-filter:blur(10px);background:rgba(12,16,20,.88);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;justify-content:space-between;padding:12px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;white-space:nowrap}
+.badge{border:1px solid var(--grn);color:var(--grn2);border-radius:999px;padding:1px 9px;font-size:.74rem;letter-spacing:.5px;font-weight:700}
+.nav ul{display:flex;gap:16px;list-style:none;margin:0;padding:0;font-size:.92rem;flex-wrap:wrap}
+.nav ul a{color:var(--mut)}.nav ul a:hover{color:var(--txt);text-decoration:none}
+.snd{border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:999px;padding:5px 12px;font:inherit;font-size:.8rem;cursor:pointer}
+.snd[aria-pressed="true"]{color:var(--grn2);border-color:var(--grn)}
+.hero{padding:36px 0 8px}
+.hero .inner{display:grid;grid-template-columns:1.02fr .98fr;gap:32px;align-items:center}
+.kicker{color:var(--grn2);font-size:.85rem;letter-spacing:.6px;margin-bottom:6px}
+h1{font-size:clamp(1.65rem,3.3vw,2.5rem)}
+.lead{color:var(--mut);font-size:1.01rem;max-width:52ch}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:999px;padding:4px 11px;font-size:.8rem}
+.scene{position:relative;height:330px;width:100%;max-width:470px;margin-inline:auto;border:1px solid var(--line);border-radius:var(--r);
+  background:linear-gradient(180deg,#16222c,#0e161c 70%);overflow:hidden;box-shadow:var(--sh)}
+.scene svg{display:block;width:100%;height:100%}
+.cap{position:absolute;top:10px;right:12px;text-align:right;font-size:.7rem;color:var(--mut);line-height:1.5;pointer-events:none}
+.cap b{display:block;color:#dbe9f1;font-size:.78rem}
+.sbadge{position:absolute;left:12px;top:12px;background:rgba(87,201,139,.14);border:1px solid rgba(87,201,139,.45);color:#9ff0c4;
+  border-radius:999px;padding:2px 10px;font-size:.72rem;font-weight:700;direction:rtl}
+.sbadge.warn{background:rgba(239,91,91,.15);border-color:rgba(239,91,91,.5);color:#ffb4b4}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.calc{margin:24px 0 38px;padding:22px}
+.calc h2{font-size:1.2rem;margin-bottom:12px}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.presets button{border:1px solid var(--line);background:var(--card2);color:var(--txt);border-radius:999px;padding:6px 14px;font:inherit;font-size:.85rem;cursor:pointer;transition:.18s}
+.presets button:hover{border-color:var(--grn);color:var(--grn2)}
+.presets button.cmp{border-style:dashed;opacity:.8}
+.presets button.on{background:rgba(87,201,139,.15);border-color:var(--grn);color:var(--grn2)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px 22px}
+.f{display:flex;flex-direction:column;gap:6px}
+.f label{font-size:.88rem;color:var(--mut)}
+.f .row{display:flex;align-items:center;gap:10px}
+.f input[type=number],.f select{background:var(--bg2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:8px 10px;font:inherit;font-size:.95rem;width:100%}
+.f input[type=range]{width:100%;accent-color:var(--grn)}
+.f .val{min-width:92px;text-align:left;font-weight:700;color:var(--grn2);direction:ltr}
+.hint{font-size:.76rem;color:#728896}
+.res{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.kpi{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:13px}
+.kpi .k{font-size:.77rem;color:var(--mut)}
+.kpi .v{font-size:1.2rem;font-weight:800;color:var(--grn2);margin-top:2px}
+.kpi .u{font-size:.74rem;color:var(--mut);font-weight:400}
+.kpi.hero-k{border-color:rgba(240,180,41,.55);background:rgba(240,180,41,.08)}
+.kpi.hero-k .v{color:var(--amb)}
+.note{margin-top:14px;border-right:3px solid var(--grn);background:rgba(87,201,139,.07);padding:10px 14px;border-radius:0 10px 10px 0;font-size:.88rem;color:#cfe0e9}
+.note.warn{border-color:var(--red);background:rgba(239,91,91,.09);color:#ffc9c9}
+section.blk{padding:32px 0;border-top:1px solid var(--line)}
+section.blk h2{font-size:1.28rem}
+.muted{color:var(--mut)}
+table.dt{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:10px}
+table.dt th,table.dt td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right}
+table.dt th{color:var(--mut);font-size:.8rem}
+.steps{counter-reset:s;list-style:none;padding:0;margin:12px 0 0;display:grid;gap:11px}
+.steps li{counter-increment:s;position:relative;padding-right:44px;font-size:.93rem;color:#cfdde6}
+.steps li::before{content:counter(s);position:absolute;right:0;top:2px;width:28px;height:28px;border-radius:50%;background:rgba(87,201,139,.14);
+  border:1px solid var(--grn);color:var(--grn2);display:grid;place-items:center;font-size:.8rem;font-weight:700}
+details{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px 14px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 0;color:var(--mut);font-size:.9rem}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;margin-top:18px;font-size:.86rem;color:var(--mut)}
+.finner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+@media(max-width:900px){
+  .nav{flex-wrap:wrap}
+  .nav ul{display:flex;order:3;width:100%;margin-inline-start:0;justify-content:flex-start;gap:10px;
+    overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+  .nav ul::-webkit-scrollbar{display:none}
+  .nav ul a{font-size:.84rem;white-space:nowrap}
+  .hero .inner{grid-template-columns:1fr;gap:20px}
+  .scene{height:310px;width:100%;max-width:430px;margin-inline:auto}
+  .cap{display:none}
+  .nav ul{display:none}
+  .grid{grid-template-columns:1fr}
+  .res{grid-template-columns:1fr 1fr}
+  .calc{padding:16px}
+}
+@media(max-width:420px){.res{grid-template-columns:1fr}}
+
+.scene .wv{animation:pulse 2.4s ease-out infinite}
+.scene .wv.b{animation-delay:.8s}.scene .wv.c{animation-delay:1.6s}
+@keyframes pulse{0%{opacity:.15;transform:scale(.92)}45%{opacity:.85}100%{opacity:0;transform:scale(1.12)}}
+.scene svg .wv{transform-origin:60px 150px}
+.chart{width:100%;height:auto;display:block;margin-top:10px}
+.chart text{font-size:9px;fill:#8fa3b0}
+
+.scene .sling{stroke-linecap:round}
+.scene .shim{animation:shim 4.6s ease-in-out infinite}
+@keyframes shim{0%,100%{opacity:.25}50%{opacity:.75}}
+.scene .hgr{animation:tpulse 3.4s ease-in-out infinite}
+@keyframes tpulse{0%,100%{opacity:.45}50%{opacity:1}}
+table.dt td b{color:var(--grn2)}
+.flag{display:inline-block;border-radius:999px;padding:1px 9px;font-size:.74rem;font-weight:700}
+.flag.ok{background:rgba(87,201,139,.15);border:1px solid rgba(87,201,139,.5);color:#9ff0c4}
+.flag.warn{background:rgba(240,180,41,.15);border:1px solid rgba(240,180,41,.55);color:#ffd98a}
+.flag.bad{background:rgba(239,91,91,.15);border:1px solid rgba(239,91,91,.55);color:#ffb4b4}
+@media(max-width:560px){
+  .f .row{flex-wrap:wrap}
+  .f .row input[type=number]{order:1;flex:1 1 120px;width:auto}
+  .f .row .val{order:2;text-align:right}
+  .f .row input[type=range]{order:3;width:100%;flex:0 0 100%}
+  .f .row select{order:1;flex:1 1 140px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand">Eng Amer Karim</div>
+    <ul>
+      <li><a href="#calc">الحاسبة</a></li>
+      <li><a href="#table">الكميات</a></li>
+      <li><a href="#method">طريقة الحساب</a></li>
+      <li><a href="#faq">أسئلة شائعة</a></li>
+      <li><a href="docs.html">التوثيق</a></li>
+    </ul>
+    <button class="snd" id="sndBtn" aria-pressed="false" type="button">الصوت: مقفول</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="inner">
+      <div>
+        <div class="kicker">إنشاء · خرسانة</div>
+        <h1>درج — حاسبة سلم الخرسانة والقلبة</h1>
+        <p class="lead">اكتب منسوب الدور وارتفاع القائمة اللي تعجبك وعرض السلم، والحاسبة تطلعلك عدد القلبات والدرجات، والقائمة والنائمة الفعلية بعد التوزيع، وميل السلم، وطول القلبة المائل، وحجم الخرسانة، والأسمنت والرمل والزلط والمياه، وحديد التسليح التقريبي، ومساحة الشدة.</p>
+        <div class="chips">
+          <span class="chip">القلبات والدرجات</span>
+          <span class="chip">الميل والطول المائل</span>
+          <span class="chip">الخرسانة والمكونات</span>
+          <span class="chip">الحديد والشدة</span>
+        </div>
+      </div>
+      <div class="scene" id="scene" aria-label="قطاع في سلم خرساني بقلبة واحدة">
+        <svg id="svg" viewBox="0 0 460 380" preserveAspectRatio="xMidYMid meet" role="img">
+          <defs>
+            <linearGradient id="gBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16222c"/><stop offset="1" stop-color="#0c141a"/></linearGradient>
+            <linearGradient id="gConc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fa3b0"/><stop offset="1" stop-color="#5d7280"/></linearGradient>
+          </defs>
+          <rect x="0" y="0" width="460" height="380" fill="url(#gBg)"/>
+          <g id="gSlab"></g><g id="gSteps"></g><g id="gDims"></g><g id="gLabels"></g><g id="gWalker"></g>
+        </svg>
+        <div class="sbadge" id="sbadge">—</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel calc" id="calc">
+    <h2>بيانات السلم</h2>
+    <div class="presets" id="presets">
+      <button type="button" data-p="house">دور سكني ٣٫٠٠ م</button>
+      <button type="button" data-p="villa">فيلا ٣٫٤٠ م</button>
+      <button type="button" data-p="low">قائمة قصيرة ١٥ سم</button>
+      <button type="button" data-p="steep">سلم ضيق ٢٫٦ م</button>
+    </div>
+
+    <div class="grid">
+      <div class="f"><label for="h">منسوب الدور — م</label>
+        <div class="row"><input type="range" id="h" min="2.4" max="4.2" step="0.05" value="3"><input type="number" id="hN" min="2.4" max="4.2" step="0.05" value="3"><span class="val" id="hV">٣٫٠٠</span></div>
+        <span class="hint">من أرضية الدور لأرضية الدور اللي فوقه.</span></div>
+      <div class="f"><label for="r">ارتفاع القائمة المطلوب — سم</label>
+        <div class="row"><input type="range" id="r" min="14" max="19" step="0.5" value="17"><input type="number" id="rN" min="14" max="19" step="0.5" value="17"><span class="val" id="rV">١٧٫٠</span></div>
+        <span class="hint">القائمة المريحة ١٦–١٨ سم.</span></div>
+      <div class="f"><label for="g">عرض النائمة — سم</label>
+        <div class="row"><input type="range" id="g" min="24" max="32" step="1" value="28"><input type="number" id="gN" min="24" max="32" step="1" value="28"><span class="val" id="gV">٢٨</span></div>
+        <span class="hint">النائمة = الجزء اللي بتدوس عليه.</span></div>
+      <div class="f"><label for="w">عرض السلم — م</label>
+        <div class="row"><input type="range" id="w" min="0.9" max="2" step="0.05" value="1.2"><input type="number" id="wN" min="0.9" max="2" step="0.05" value="1.2"><span class="val" id="wV">١٫٢٠</span></div>
+        <span class="hint">العرض الصافي للصعود.</span></div>
+      <div class="f"><label for="t">سُمك القلبة (البلاطة المائلة) — سم</label>
+        <div class="row"><input type="range" id="t" min="10" max="22" step="1" value="15"><input type="number" id="tN" min="10" max="22" step="1" value="15"><span class="val" id="tV">١٥</span></div>
+        <span class="hint">السُمك المقاس عمودي على الميل.</span></div>
+      <div class="f"><label for="mix">خلطة الخرسانة</label>
+        <div class="row"><select id="mix"><option value="4" selected>١ : ٢ : ٤ (المعتادة)</option><option value="3">١ : ١٫٥ : ٣ (أقوى)</option></select><span class="val" id="mixV">١:٢:٤</span></div>
+        <span class="hint">أسمنت : رمل : زلط.</span></div>
+    </div>
+
+    <div class="res" id="res">
+      <div class="kpi hero-k"><div class="k">عدد القلبات</div><div class="v" id="oRisers">—<span class="u"> قلبة</span></div></div>
+      <div class="kpi"><div class="k">ارتفاع القائمة الفعلي</div><div class="v" id="oRise">—<span class="u"> سم</span></div></div>
+      <div class="kpi"><div class="k">عدد النوائم</div><div class="v" id="oTreads">—</div></div>
+      <div class="kpi"><div class="k">طول القلبة الأفقي</div><div class="v" id="oRun">—<span class="u"> م</span></div></div>
+      <div class="kpi"><div class="k">ميل السلم</div><div class="v" id="oAng">—<span class="u"> °</span></div></div>
+      <div class="kpi"><div class="k">الطول المائل</div><div class="v" id="oIncl">—<span class="u"> م</span></div></div>
+      <div class="kpi"><div class="k">حجم الخرسانة</div><div class="v" id="oVol">—<span class="u"> م³</span></div></div>
+      <div class="kpi"><div class="k">أسمنت</div><div class="v" id="oCem">—<span class="u"> شيكارة</span></div></div>
+    </div>
+    <div class="note" id="note">—</div>
+  </section>
+  <section class="blk" id="table">
+    <h2>الكميات بالتفصيل</h2>
+    <p class="muted">كل بند والقانون اللي طلع منه — تقدر تراجع أي رقم بنفسك قبل ما تطلب خرسانة.</p>
+    <div class="panel" style="padding:6px 14px 14px"><table class="dt" id="unitTbl">
+      <thead><tr><th>البند</th><th>القيمة</th><th>المعادلة</th></tr></thead><tbody></tbody></table></div>
+    <div class="panel" style="padding:6px 14px 14px;margin-top:14px"><table class="dt" id="altTbl">
+      <thead><tr><th>ارتفاع القائمة</th><th>عدد القلبات</th><th>القائمة الفعلية (سم)</th><th>الحالة</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section class="blk" id="method">
+    <h2>إزاي بنحسب</h2>
+    <ol class="steps">
+      <li><b>عدد القلبات:</b> منسوب الدور ÷ ارتفاع القائمة المطلوب، وتقريب لأعلى — لأن عدد القلبات لازم يطلع صحيح.</li>
+      <li><b>القائمة الفعلية:</b> منسوب الدور ÷ عدد القلبات — لازم عدد صحيح يقسم المنسوب، فبنتوزّع الفرق على كل قلبة.</li>
+      <li><b>النوائم:</b> عدد القلبات − ١، لأن آخر قلبة بتطلع على أرضية الدور.</li>
+      <li><b>الميل:</b> ظل عكسي (القائمة ÷ النائمة) — والميل المريح بين ٢٨° و٣٤°.</li>
+      <li><b>الطول المائل:</b> الطول الأفقي ÷ جيب تمام الميل — ده طول القلبة الخرسانية نفسها.</li>
+      <li><b>حجم الخرسانة:</b> حجم القلبة المائلة + حجم الدرجات (مثلث لكل درجة) — بندين منفصلين.</li>
+      <li><b>المكونات:</b> الحجم الجاف = الحجم × ١٫٥٢، وبعدين تتقسم على نسب الخلطة.</li>
+      <li><b>الحديد:</b> ٩٠ كجم لكل متر مكعب تقديري للسلام العادية — التصميم الفعلي لمهندس إنشائي.</li>
+    </ol>
+  </section>
+
+  <section class="blk" id="faq">
+    <h2>أسئلة شائعة</h2>
+    <details><summary>ليه عدد القلبات بيطلع مختلف عن اللي حسبته؟</summary><p>لأن منسوب الدور مش بيتقسم على ارتفاع القائمة بالظبط. لو طلبت قائمة ١٧ سم في دور ٣ م، عدد القلبات ١٨ وقائمتها الفعلية ١٦٫٦٧ سم — وده الفرق اللي لازم يتوزّع، مش يتجمّع في قلبة واحدة.</p></details>
+    <details><summary>إيه أحسن ارتفاع قائمة؟</summary><p>القاعدة العملية: ٢ × القائمة + النائمة بين ٦٠ و٦٥ سم. لو الناتج أقل من ٦٠ السلم بيتعب في الصعود، ولو أكتر من ٦٥ بيبقى واسع زيادة والمساحة بتضيع.</p></details>
+    <details><summary>ليه القائمة مينفعش تزيد عن ١٩ سم؟</summary><p>لأن فوق كده الصعود بيبقى مجهود عالي، خصوصًا لكبار السن والأطفال. الأكواد بتحدد الحدود حسب نوع المبنى، والحاسبة بتحذّر لو عدّيت ١٩ سم أو نزلت النائمة تحت ٢٥ سم.</p></details>
+    <details><summary>حجم الخرسانة ليه فيه جزءين؟</summary><p>القلبة المائلة بلاطة بسُمك ثابت على الميل، والدرجات فوقها مثلثات. الاتنين خرسانة بتتصب مع بعض، لكن حسابهم مختلف — الأول مستطيل مائل والتاني مثلثات.</p></details>
+    <details><summary>الحديد ٩٠ كجم/م³ ده رقم تصميم؟</summary><p>لأ، ده تقدير كمية للشراء والتسعير. التصميم الفعلي بيطلع من الأحمال والبحر والتسليح المطلوب، وبيحدده مهندس إنشائي — والحاسبة مش بديل عنه.</p></details>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap finner">
+    <div>Eng Amer Karim — حاسبة سلم الخرسانة والقلبة · <a href="docs.html">التوثيق</a></div>
+    <div>
+      <a href="https://eng-amer-karim.vercel.app/">الموقع</a> ·
+      <a href="https://cv-amer.vercel.app/">السيرة الذاتية</a> ·
+      <a href="https://github.com/amerkarimhm">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+"use strict";
+var AR="٠١٢٣٤٥٦٧٨٩", LAT="0123456789";
+function ar(v,d){ if(v===null||v===undefined||isNaN(v)) return "—";
+  var s=Number(v).toFixed(d===undefined?1:d); var neg=s.charAt(0)==="-"; if(neg) s=s.slice(1);
+  var out=""; for(var i=0;i<s.length;i++){var c=s.charAt(i); var k=LAT.indexOf(c); out += (k>=0? AR.charAt(k) : (c==="."? "٫":c));}
+  return (neg?"−":"")+out; }
+function el(t,a){var e=document.createElementNS("http://www.w3.org/2000/svg",t); for(var k in a) e.setAttribute(k,a[k]); return e;}
+function $(id){return document.getElementById(id);}
+function num(id){var v=parseFloat($(id).value); return isNaN(v)?0:v;}
+var DRY=1.52, RHO_C=1440, BAG=50, STEEL=90;
+
+function compute(){
+  var H=Math.min(4.2,Math.max(2.4,num("hN")));
+  var r=Math.min(19,Math.max(14,num("rN")));
+  var g=Math.min(32,Math.max(24,num("gN")));
+  var w=Math.min(2,Math.max(0.9,num("wN")));
+  var tw=Math.min(22,Math.max(10,num("tN")));
+  var agg=parseFloat($("mix").value)||4;
+  var sand=agg/2;
+  var n=Math.ceil(H*100/r);
+  var rh=H*100/n;
+  var treads=n-1;
+  var runM=treads*g/100;
+  var ang=Math.atan(rh/g)*180/Math.PI;
+  var incl=runM/Math.cos(ang*Math.PI/180);
+  var vW=incl*w*(tw/100);
+  var vS=treads*(rh*g/2/10000)*w;
+  var V=vW+vS;
+  var dry=V*DRY, parts=1+sand+agg;
+  var cV=dry/parts, bags=cV*RHO_C/BAG, sandV=dry*sand/parts, aggV=dry*agg/parts;
+  var waterL=cV*RHO_C*0.5;
+  var steel=V*STEEL;
+  var form=incl*w + treads*(rh/100)*w;
+  var comfort=2*rh+g;
+  var okR=(rh<=19.001 && g>=25);
+  var okC=(comfort>=60 && comfort<=65);
+  var o={H:H,r:r,g:g,w:w,tw:tw,n:n,rh:rh,treads:treads,runM:runM,ang:ang,incl:incl,vW:vW,vS:vS,V:V,
+    bags:bags,sandV:sandV,aggV:aggV,waterL:waterL,steel:steel,form:form,comfort:comfort,okR:okR,okC:okC,agg:agg};
+  window.__darag=o;
+
+  $("oRisers").innerHTML=ar(n,0)+'<span class="u"> قلبة</span>';
+  $("oRise").innerHTML=ar(rh,2)+'<span class="u"> سم</span>';
+  $("oTreads").textContent=ar(treads,0)+" نائمة";
+  $("oRun").innerHTML=ar(runM,2)+'<span class="u"> م</span>';
+  $("oAng").innerHTML=ar(ang,1)+'<span class="u"> °</span>';
+  $("oIncl").innerHTML=ar(incl,2)+'<span class="u"> م</span>';
+  $("oVol").innerHTML=ar(V,2)+'<span class="u"> م³</span>';
+  $("oCem").innerHTML=ar(bags,2)+'<span class="u"> شيكارة</span>';
+  $("mixV").textContent=(agg===4?"١:٢:٤":"١:١٫٥:٣");
+
+  var note=$("note"), st=[];
+  st.push("منسوب "+ar(H,2)+" م بيتقفل بـ"+ar(n,0)+" قلبة، قائمتها الفعلية "+ar(rh,2)+" سم ونائمتها "+ar(g,0)+" سم.");
+  if(!okR) st.push("تحذير: القائمة "+ar(rh,2)+" سم بره المدى المريح (١٥–١٩ سم) — عدّل ارتفاع القائمة المطلوب.");
+  if(!okC) st.push("قاعدة الراحة ٢×القائمة+النائمة = "+ar(comfort,1)+" سم، وبره المدى ٦٠–٦٥ سم.");
+  st.push("القلبة "+ar(incl,2)+" م مائل وحجم الخرسانة "+ar(V,2)+" م³.");
+  note.className=(okR&&okC)?"note":"note warn";
+  note.textContent=st.join(" ");
+  $("sbadge").className="sbadge"+((okR&&okC)?"":" warn");
+  $("sbadge").textContent=ar(n,0)+" قلبة · "+ar(rh,1)+" سم · "+ar(V,2)+" م³";
+  drawScene(o); drawTable(o); drawAlt(o);
+}
+
+var gS=$("gSlab"), gSt=$("gSteps"), gD=$("gDims"), gL=$("gLabels"), gW=$("gWalker");
+function lab(x,y,txt,fill,size,anchor,weight){var e=el("text",{x:x,y:y,fill:fill||"#8fa3b0","font-size":size||"10","text-anchor":anchor||"middle"});
+  if(weight) e.setAttribute("font-weight",weight); e.textContent=txt; gL.appendChild(e); return e;}
+function drawScene(o){
+  gS.textContent=""; gSt.textContent=""; gD.textContent=""; gL.textContent=""; gW.textContent="";
+  var maxW=290, maxH=150;
+  var s=Math.min(maxW/Math.max(0.5,o.runM), maxH/Math.max(0.5,o.H));
+  var x0=88, base=290;
+  var stepW=(o.treads>0? o.runM/o.treads : 0.28)*s, stepH=(o.H/o.n)*s;
+  var x=x0, y=base;
+  var d="M"+x0+" "+base;
+  for(var i=0;i<o.treads;i++){ x+=stepW; d+=" L"+x.toFixed(1)+" "+y.toFixed(1); y-=stepH; d+=" L"+x.toFixed(1)+" "+y.toFixed(1); }
+  x+=stepW; d+=" L"+x.toFixed(1)+" "+y.toFixed(1);
+  var soffit=o.tw/100*s/Math.cos(o.ang*Math.PI/180);
+  var p=el("path",{d:d+" L"+(x).toFixed(1)+" "+(base+6)+" L"+x0+" "+(base+6)+" Z",fill:"url(#gConc)",stroke:"#cfdbe4","stroke-width":"1.2",opacity:".92"});
+  gSt.appendChild(p);
+  gS.appendChild(el("path",{d:"M"+x0+" "+(base+6)+" L"+x.toFixed(1)+" "+(y+soffit+6).toFixed(1)+" L"+x.toFixed(1)+" "+(base+6)+" Z",fill:"#7f939f",opacity:".5",stroke:"#a9bcc7","stroke-width":".8"}));
+  var ty=base+18;
+  gD.appendChild(el("line",{x1:x0,y1:ty,x2:x,y2:ty,stroke:"#f0b429","stroke-width":"1"}));
+  gD.appendChild(el("line",{x1:x0,y1:ty-4,x2:x0,y2:ty+4,stroke:"#f0b429","stroke-width":"1"}));
+  gD.appendChild(el("line",{x1:x,y1:ty-4,x2:x,y2:ty+4,stroke:"#f0b429","stroke-width":"1"}));
+  lab((x0+x)/2, ty+15, "الطول الأفقي "+ar(o.runM,2)+" م", "#ffd08a", 10, "middle", true);
+  var dx=x0-16;
+  gD.appendChild(el("line",{x1:dx,y1:base,x2:dx,y2:base-o.H*s,stroke:"#8fc7ff","stroke-width":"1"}));
+  lab(dx-7, base-o.H*s/2, "منسوب "+ar(o.H,2)+" م", "#8fc7ff", 9.5, "middle", true);
+  lab(x0+6, base-stepH*0.6, "قائمة "+ar(o.rh,1), "#dbe9f1", 8.5, "start");
+  lab(x0+stepW*1.4, base-4, "نائمة "+ar(o.g,0), "#dbe9f1", 8.5, "start");
+  lab(230, 352, "قطاع في القلبة · ميل "+ar(o.ang,1)+"° · "+ar(o.n,0)+" قلبة", "#9ff0c4", 10, "middle", true);
+  var wg=el("g",{id:"walkerG"});
+  wg.appendChild(el("circle",{cx:0,cy:-6,r:3.2,fill:"#ffd08a"}));
+  wg.appendChild(el("line",{x1:0,y1:-3,x2:0,y2:2,stroke:"#ffd08a","stroke-width":"1.6"}));
+  gW.appendChild(wg);
+}
+function drawTable(o){
+  var tb=$("unitTbl").querySelector("tbody"); tb.textContent="";
+  var rows=[
+    ["منسوب الدور", ar(o.H,2)+" م", "المدخل"],
+    ["عدد القلبات", ar(o.n,0), "منسوب الدور ÷ القائمة المطلوبة، تقريب لأعلى"],
+    ["القائمة الفعلية", ar(o.rh,2)+" سم", ar(o.H*100,0)+" ÷ "+ar(o.n,0)],
+    ["عدد النوائم", ar(o.treads,0), "عدد القلبات − ١"],
+    ["الطول الأفقي", ar(o.runM,2)+" م", ar(o.treads,0)+" × "+ar(o.g,0)+" سم"],
+    ["ميل السلم", ar(o.ang,1)+" °", "ظل عكسي (القائمة ÷ النائمة)"],
+    ["الطول المائل", ar(o.incl,2)+" م", ar(o.runM,2)+" ÷ جتا "+ar(o.ang,1)+"°"],
+    ["حجم القلبة", ar(o.vW,3)+" م³", ar(o.incl,2)+" × "+ar(o.w,2)+" × "+ar(o.tw/100,2)],
+    ["حجم الدرجات", ar(o.vS,3)+" م³", ar(o.treads,0)+" × (القائمة×النائمة÷٢) × العرض"],
+    ["حجم الخرسانة", ar(o.V,3)+" م³", "القلبة + الدرجات"],
+    ["أسمنت", ar(o.bags,2)+" شيكارة", "الحجم الجاف ÷ أجزاء الخلطة × ١٤٤٠ ÷ ٥٠"],
+    ["رمل", ar(o.sandV,3)+" م³", "الحجم الجاف × نسبة الرمل ÷ الأجزاء"],
+    ["زلط", ar(o.aggV,3)+" م³", "الحجم الجاف × نسبة الزلط ÷ الأجزاء"],
+    ["مياه", ar(o.waterL,0)+" لتر", "وزن الأسمنت × ٠٫٥"],
+    ["حديد التسليح", ar(o.steel,0)+" كجم", ar(o.V,3)+" × ٩٠ كجم/م³ (تقديري)"],
+    ["مساحة الشدة", ar(o.form,2)+" م²", "سطح القلبة المائل + أوجه القوائم"],
+    ["قاعدة الراحة", ar(o.comfort,1)+" سم", "٢ × القائمة + النائمة"]
+  ];
+  rows.forEach(function(r){var tr=document.createElement("tr");
+    tr.innerHTML="<td>"+r[0]+"</td><td><b>"+r[1]+"</b></td><td class='muted'>"+r[2]+"</td>"; tb.appendChild(tr);});
+}
+function drawAlt(o){
+  var tb=$("altTbl").querySelector("tbody"); tb.textContent="";
+  [15,16,17,18,19].forEach(function(r){
+    var n=Math.ceil(o.H*100/r), rh=o.H*100/n, c=2*rh+o.g;
+    var ok=(rh<=19.001&&o.g>=25&&c>=60&&c<=65);
+    var hi=(Math.abs(r-o.r)<0.01)?" style='background:rgba(87,201,139,.1)'":"";
+    var tr=document.createElement("tr");
+    tr.innerHTML="<tr"+hi+"><td>"+ar(r,0)+" سم</td><td>"+ar(n,0)+"</td><td>"+ar(rh,2)+"</td><td>"+(ok?'<span class="flag ok">مريح</span>':'<span class="flag warn">راجع</span>')+"</td></tr>";
+    tb.appendChild(tr);
+  });
+}
+var snd=false, actx=null;
+function beep(f,dur,vol){ if(!snd) return;
+  try{ if(!actx) actx=new (window.AudioContext||window.webkitAudioContext)();
+    var o=actx.createOscillator(), g=actx.createGain(); o.type="sine"; o.frequency.value=f; g.gain.value=vol||0.05;
+    o.connect(g); g.connect(actx.destination); o.start();
+    g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime+(dur||0.09));
+    o.stop(actx.currentTime+(dur||0.09)); }catch(e){} }
+function pair(rid,nid,vid,dec){
+  var r=$(rid), n=$(nid), v=$(vid);
+  function set(val){ val=Math.max(parseFloat(r.min),Math.min(parseFloat(r.max),val));
+    r.value=val; n.value=val; if(v) v.textContent=ar(val,dec); compute(); }
+  r.addEventListener("input",function(){ set(parseFloat(r.value)); });
+  n.addEventListener("input",function(){ set(parseFloat(n.value)||0); });
+}
+pair("h","hN","hV",2); pair("r","rN","rV",1); pair("g","gN","gV",0); pair("w","wN","wV",2); pair("t","tN","tV",0);
+$("mix").addEventListener("change",function(){ compute(); beep(560,.08,.045); });
+var PRESETS={house:{h:3,r:17,g:28,w:1.2,t:15},villa:{h:3.4,r:17.5,g:28,w:1.4,t:16},
+  low:{h:3,r:15,g:30,w:1.2,t:15},steep:{h:2.6,r:18,g:25,w:1,t:13}};
+Array.prototype.forEach.call(document.querySelectorAll("#presets button"),function(b){
+  b.addEventListener("click",function(){
+    var p=PRESETS[b.getAttribute("data-p")]; if(!p) return;
+    Array.prototype.forEach.call(document.querySelectorAll("#presets button"),function(x){x.classList.remove("on");});
+    b.classList.add("on");
+    [["h","hN","hV",2],["r","rN","rV",1],["g","gN","gV",0],["w","wN","wV",2],["t","tN","tV",0]].forEach(function(k){
+      $(k[0]).value=p[k[0]]; $(k[1]).value=p[k[0]]; $(k[2]).textContent=ar(p[k[0]],k[3]);
+    });
+    compute(); beep(620,.1,.05);
+  });
+});
+$("sndBtn").addEventListener("click",function(){
+  snd=!snd; this.setAttribute("aria-pressed",snd?"true":"false");
+  this.textContent=snd?"الصوت: مفتوح":"الصوت: مقفول"; if(snd) beep(440,.1,.05);
+});
+var t0=0;
+setInterval(function(){
+  var wg=document.getElementById("walkerG"); if(!wg) return;
+  t0+=0.02; var p=(t0%2)/2;
+  var x0=88, base=290;
+  var s=Math.min(290/Math.max(0.5,(window.__darag?window.__darag.runM:1)),150/Math.max(0.5,(window.__darag?window.__darag.H:1)));
+  var xw=x0+p*(window.__darag?window.__darag.runM*s:100);
+  var yw=base-p*(window.__darag?window.__darag.H*s:100);
+  wg.setAttribute("transform","translate("+xw.toFixed(1)+" "+yw.toFixed(1)+")");
+},50);
+document.querySelectorAll("#presets button")[0].classList.add("on");
+compute();
+})();
+</script>
+</body>
+</html>
